@@ -421,7 +421,7 @@ void PartialRigidificationForceField<TDataTypes1, TDataTypes2>::doAddDForce(
 // Even though it does nothing, this method has to be implemented
 // since it's a pure virtual in parent class
 template<class DataTypes1, class DataTypes2>
-double PartialRigidificationForceField<DataTypes1, DataTypes2>::getPotentialEnergy(const MechanicalParams* mparams,
+SReal PartialRigidificationForceField<DataTypes1, DataTypes2>::getPotentialEnergy(const MechanicalParams* mparams,
                                                                                    const DataVecCoord1& x1,
                                                                                    const DataVecCoord2& x2) const
 {
