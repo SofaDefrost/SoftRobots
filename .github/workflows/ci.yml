@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
   pull_request:
   push:
+    branches:
+      - main
 
 jobs:
   build-and-test:
@@ -19,6 +21,16 @@ jobs:
         sofa_branch: [master]
 
     steps:
+      - name: Fix windows runner to add unzip
+        id: fix-windows-runner
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        run: |
+          choco install unzip -y
+          echo "${CHOCO_HOME:-/c/ProgramData/chocolatey}/bin" >> "$GITHUB_PATH"
+          export PATH="$PATH:${CHOCO_HOME:-/c/ProgramData/chocolatey}/bin"
+          # Check installation
+          unzip -v
             
       - name: Setup SOFA and environment
         id: sofa
