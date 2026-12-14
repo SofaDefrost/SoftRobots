@@ -53,7 +53,7 @@ class PartialRigidificationConstraint : public LagrangianConstraint<DataTypes>
 {
 public:
     SOFA_CLASS(SOFA_TEMPLATE(PartialRigidificationConstraint,DataTypes),
-               SOFA_TEMPLATE(LagrangianConstraint,DataTypes));
+               SOFA_TEMPLATE(sofa::core::behavior::LagrangianConstraint,DataTypes));
 
     typedef typename DataTypes::VecCoord        VecCoord;
     typedef typename DataTypes::VecDeriv        VecDeriv;
