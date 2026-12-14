@@ -162,7 +162,7 @@ public:
                    const DataVecDeriv1& dx1,
                    const DataVecDeriv2& dx2) override;
 
-    double getPotentialEnergy(const MechanicalParams* mparams,
+    SReal getPotentialEnergy(const MechanicalParams* mparams,
                               const DataVecCoord1& x1, const DataVecCoord2& x2) const override;
     ////////////////////////////////////////////////////////////////////////////////////
 
@@ -172,6 +172,13 @@ public:
                       const MultiMatrixAccessor* matrix ) override;
     ////////////////////////////////////////////////////////////////////////////////////
 protected:
+
+    template<class DataTypes>
+    using AddDForceVectors = typename Inherit1::template AddDForceVectors<DataTypes>;
+
+    void doAddDForce(const MechanicalParams* mparams,
+        const AddDForceVectors<DataTypes1>& vectors1,
+        const AddDForceVectors<DataTypes2>& vectors2) override;
 
 
     ////////////////////////// Inherited attributes ////////////////////////////
